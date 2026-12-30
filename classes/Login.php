@@ -67,7 +67,7 @@ class Login extends DBConnection
             return json_encode(['status' => 'incorrect']);
         }
 
-        $user = $this->conn->fetchOne('SELECT * FROM users WHERE username = ? AND type = 0 LIMIT 1', [$username]);
+        $user = $this->conn->fetchOne('SELECT * FROM users WHERE username = ? LIMIT 1', [$username]);
         if ($user && $this->verifyPasswordAndMigrate($password, (string) $user['password'], (int) $user['id'])) {
             session_regenerate_id(true);
             $_SESSION['userdata'] = [];
@@ -76,9 +76,14 @@ class Login extends DBConnection
                     $this->settings->set_userdata($k, $v);
                 }
             }
-            $this->settings->set_userdata('login_type', 0);
+            $isAdmin = ((int) ($user['type'] ?? 0) === 1);
+            $this->settings->set_userdata('login_type', $isAdmin ? 1 : 0);
             $this->conn->execute("UPDATE users SET last_login = datetime('now') WHERE id = ?", [(int) $user['id']]);
-            return json_encode(['status' => 'success']);
+            $resp = ['status' => 'success'];
+            if ($isAdmin) {
+                $resp['redirect'] = 'admin/';
+            }
+            return json_encode($resp);
         }
 
         return json_encode(['status' => 'incorrect']);

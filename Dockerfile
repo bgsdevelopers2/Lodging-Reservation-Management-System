@@ -1,7 +1,8 @@
 FROM php:8.2-apache
 
 # Verify cURL extension is already built into php:8.2-apache (no redundant apt-get/install)
-RUN php -r "if (!extension_loaded('curl')) { fwrite(STDERR, 'curl extension missing' . PHP_EOL); exit(1); }"
+RUN php -r "if (!extension_loaded('curl')) { fwrite(STDERR, 'curl extension missing' . PHP_EOL); exit(1); }" \
+    && printf "output_buffering = 4096\nexpose_php = Off\n" > /usr/local/etc/php/conf.d/app.ini
 
 # Enable Apache rewrite and headers modules and AllowOverride All
 RUN a2enmod rewrite headers \

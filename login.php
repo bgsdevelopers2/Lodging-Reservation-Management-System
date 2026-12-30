@@ -118,8 +118,12 @@
                     if(typeof resp == 'object' && resp.status == 'success'){
                         alert_toast("Login Successfully",'success')
                         setTimeout(function(){
-                            location.reload()
-                        },2000)
+                            if (resp.redirect) {
+                                location.replace(_base_url_ + resp.redirect)
+                            } else {
+                                location.reload()
+                            }
+                        },1200)
                     }else if(resp.status == 'incorrect'){
                         var _err_el = $('<div>')
                             _err_el.addClass("alert alert-danger err-msg").text("Incorrect Credentials.")

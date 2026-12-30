@@ -41,7 +41,7 @@ $(document).ready(function(){
 				if (resp) {
 					var parsed = typeof resp === 'string' ? JSON.parse(resp) : resp;
 					if (parsed.status === 'success') {
-						location.replace(_base_url_ + 'admin');
+						location.replace(_base_url_ + 'admin/');
 					} else if (parsed.status === 'incorrect') {
 						var _frm = $('#login-frm');
 						var _msg = "<div class='alert alert-danger text-white err_msg'><i class='fa fa-exclamation-triangle'></i> Incorrect username or password</div>";

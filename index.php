@@ -1,15 +1,16 @@
+<?php
+require_once('config.php');
+
+$allowedPages = ['portal', 'rooms', 'view_room', 'my_account', 'edit_account'];
+$page = isset($_GET['page']) ? trim((string) $_GET['page']) : 'portal';
+if (in_array($page, ['my_account', 'edit_account'], true) && !is_logged_in()) {
+    redirect('index.php');
+}
+?>
 <!DOCTYPE html>
 <html lang="en" class="" style="height: auto;">
-<?php require_once('config.php'); ?>
 <?php require_once('inc/header.php'); ?>
 <body class="hold-transition layout-top-nav">
-  <?php
-  $allowedPages = ['portal', 'rooms', 'view_room', 'my_account', 'edit_account'];
-  $page = isset($_GET['page']) ? trim((string) $_GET['page']) : 'portal';
-  if (in_array($page, ['my_account', 'edit_account'], true) && !is_logged_in()) {
-      redirect('index.php');
-  }
-  ?>
   <?php require_once('inc/topBarNav.php'); ?>
   <?php
   if (!in_array($page, $allowedPages, true) || !is_file($page . '.php')) {
