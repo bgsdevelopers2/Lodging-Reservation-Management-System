@@ -1,0 +1,10 @@
+.git
+.gitignore
+.env
+.env.*
+render.yaml
+README.md
+*.log
+.vscode
+.idea
+build

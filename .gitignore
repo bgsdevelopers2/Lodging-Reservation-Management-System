@@ -1,0 +1,19 @@
+# Environment variables (never commit real credentials)
+.env
+.env.local
+.env.*.local
+
+# Root-only dependency folders (leading slash preserves plugins/ and assets/vendor/)
+/vendor/
+/node_modules/
+
+# Logs & temporary files
+*.log
+error_log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / Editor folders
+.vscode/
+.idea/
